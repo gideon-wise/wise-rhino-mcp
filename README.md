@@ -6,7 +6,7 @@ Connect an AI app (Claude Code, Claude Desktop, Cursor) to Rhino on your own com
 - **Nothing to install.** Plain Python 3 and three script files. No packages, no compiled plug-in, no account, no API key.
 - **Safe by default.** Local connections only, a private token, one job at a time on Rhino's own thread, and saving a copy never overwrites a file.
 
-Made for [WiseStack](https://github.com/gideonwise/wisestack), and works with any MCP client.
+Made for [WiseStack](https://github.com/gideon-wise/wisestack), and works with any MCP client.
 
 ## How it works
 
@@ -27,7 +27,7 @@ AI app  ──stdio──►  wise_rhino_mcp.py  ──127.0.0.1:9655 + token─
 
 | Step | Do this | Check |
 |---|---|---|
-| 1. Get the files | Download this repo as a ZIP and unzip it to a folder **without spaces**, e.g. `C:\WiseRhino` or `~/WiseRhino`. Or `git clone https://github.com/gideonwise/wise-rhino-mcp C:\WiseRhino` | The folder holds `rhino\`, `server\`, `README.md` |
+| 1. Get the files | Download this repo as a ZIP and unzip it to a folder **without spaces**, e.g. `C:\WiseRhino` or `~/WiseRhino`. Or `git clone https://github.com/gideon-wise/wise-rhino-mcp C:\WiseRhino` | The folder holds `rhino\`, `server\`, `README.md` |
 | 2. Start the listener in Rhino | Type at Rhino's command line: `_-RunPythonScript C:\WiseRhino\rhino\start_listener.py` | Rhino prints `WiseRhino listener running on 127.0.0.1:9655` |
 | 3. Test it inside Rhino | `_-RunPythonScript C:\WiseRhino\rhino\self_test.py`, then open `~/.wise-rhino/self_test.json` | It says `"passed": true` |
 | 4. Test it from outside Rhino | In a terminal: `python C:\WiseRhino\server\wise_rhino_mcp.py --check` | It prints `CONNECTED` with your document name and units |
