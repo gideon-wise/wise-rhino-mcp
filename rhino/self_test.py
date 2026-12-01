@@ -23,6 +23,24 @@ def probe():
         out["error"] = repr(e)
     with open(os.path.join(HOME, "self_test.json"), "w") as f:
         json.dump(out, f, indent=1)
+    _report(out)
+
+
+def _report(out):
+    """Write the verdict on Rhino's command line, from the UI thread."""
+    try:
+        import Rhino
+        import System
+
+        if out.get("passed"):
+            info = out["ping"].get("info", {})
+            msg = "WiseRhino self-test PASSED: Rhino %s, %s, %s, %s objects, ran Python and got 42" % (
+                info.get("rhino"), info.get("document"), info.get("units"), info.get("objects"))
+        else:
+            msg = "WiseRhino self-test FAILED: %s" % out.get("error", out)
+        Rhino.RhinoApp.InvokeOnUiThread(System.Action(lambda: Rhino.RhinoApp.WriteLine(msg)))
+    except Exception:
+        pass
 
 
 threading.Thread(target=probe, daemon=True).start()
